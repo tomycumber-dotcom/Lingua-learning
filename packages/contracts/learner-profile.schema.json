@@ -1,1 +1,23 @@
-{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "urn:lingua-learning:contract:learner-profile:1.0.0", "type": "object", "additionalProperties": false, "properties": {"schema_version": {"const": "1.0.0"}, "id": {"type": "string", "format": "uuid"}, "language_profile_id": {"type": "string", "minLength": 1}, "version": {"type": "integer", "minimum": 1}, "locale": {"type": "string", "enum": ["ar", "fr", "en"]}, "text_direction": {"type": "string", "enum": ["rtl", "ltr"]}, "created_at": {"type": "string", "format": "date-time"}, "updated_at": {"type": "string", "format": "date-time"}, "display_name": {"type": "string", "minLength": 1, "maxLength": 200}, "timezone": {"type": "string"}, "cefr_level": {"type": "string", "enum": ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]}, "consent_flags": {"type": "object", "additionalProperties": {"type": "boolean"}}, "preferred_locale": {"type": "string"}}, "required": ["schema_version", "id", "language_profile_id", "version", "locale", "text_direction", "created_at", "updated_at", "display_name", "timezone", "cefr_level", "consent_flags"], "$comment": "version is the optimistic-locking counter (increment on every write), and language_profile_id is the isolation scope"}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lingua-learning:contract:learner-profile:1.0.0",
+  "$comment": "version is the optimistic-locking counter (increment on every write); language_profile_id is the isolation scope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "language_profile_id", "version", "locale", "text_direction", "created_at", "updated_at", "display_name", "timezone", "cefr_level", "consent_flags"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "format": "uuid"},
+    "language_profile_id": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "locale": {"enum": ["ar", "fr", "en"]},
+    "text_direction": {"enum": ["rtl", "ltr"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "display_name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "timezone": {"type": "string"},
+    "cefr_level": {"enum": ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]},
+    "consent_flags": {"type": "object", "properties": {"analytics": {"type": "boolean"}, "personalization": {"type": "boolean"}, "communications": {"type": "boolean"}}, "additionalProperties": false},
+    "preferred_locale": {"enum": ["ar", "fr", "en"]}
+  }
+}
