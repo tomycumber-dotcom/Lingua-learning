@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "language_profile_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "goal_id": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["proposed", "accepted", "rejected", "superseded"]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "activity_type": {
+            "type": "string"
+          },
+          "learning_objective": {
+            "type": "string"
+          },
+          "difficulty_level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "reason_explanation": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "completed", "skipped"]
+          }
+        },
+        "required": [
+          "order",
+          "activity_type",
+          "learning_objective",
+          "difficulty_level",
+          "reason_explanation",
+          "prerequisites",
+          "status"
+        ]
+      }
+    },
+    "generated_by": {
+      "const": "deterministic_planner"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "plan_id",
+    "language_profile_id",
+    "goal_id",
+    "schema_version",
+    "approval_status",
+    "items",
+    "generated_by",
+    "version",
+    "created_at",
+    "updated_at"
+  ]
+}
