@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LearningGoal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "goal_id",
+    "language_profile_id",
+    "schema_version",
+    "title",
+    "target_skills",
+    "target_cefr",
+    "daily_minutes_target",
+    "source",
+    "status",
+    "version",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "goal_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "language_profile_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "title": {
+      "type": "string"
+    },
+    "target_skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["vocabulary", "grammar", "reading", "writing", "listening", "speaking"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "target_cefr": {
+      "type": "string",
+      "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+    },
+    "daily_minutes_target": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": ["learner", "system_recommendation"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "achieved", "paused"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

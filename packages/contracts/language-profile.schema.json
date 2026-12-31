@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LanguageProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "language_profile_id",
+    "learner_id",
+    "schema_version",
+    "target_language",
+    "support_language",
+    "text_direction",
+    "initial_diagnostic_completed",
+    "current_cefr_estimate",
+    "status",
+    "version",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "language_profile_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "learner_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "target_language": {
+      "type": "string",
+      "enum": ["ar", "fr", "en"]
+    },
+    "support_language": {
+      "type": "string",
+      "enum": ["ar", "fr", "en"]
+    },
+    "text_direction": {
+      "type": "string",
+      "enum": ["rtl", "ltr"]
+    },
+    "initial_diagnostic_completed": {
+      "type": "boolean"
+    },
+    "current_cefr_estimate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "paused"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
