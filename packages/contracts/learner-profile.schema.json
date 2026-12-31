@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LearnerProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "learner_id",
+    "schema_version",
+    "role",
+    "display_name",
+    "ui_language",
+    "is_adult_confirmed",
+    "age_group",
+    "version",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "learner_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["admin", "learner"]
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "ui_language": {
+      "type": "string",
+      "enum": ["ar", "fr", "en"]
+    },
+    "is_adult_confirmed": {
+      "const": true
+    },
+    "age_group": {
+      "const": "18+"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
